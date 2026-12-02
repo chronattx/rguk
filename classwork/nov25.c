@@ -84,11 +84,12 @@ int split(const char * str, char *** str_arr, char delim, int * count) {
                 new_str[i] = ptr1[i];
             }
             new_str[len - 1] = '\0';
-            *str_arr[arr_i++] = new_str;
+            (*str_arr)[arr_i++] = new_str;
             len = 0;
         }
         ptr++;
     }
+    len++;
     char * new_str = malloc(len);
     if (new_str == NULL) return 1;
 
@@ -97,7 +98,7 @@ int split(const char * str, char *** str_arr, char delim, int * count) {
         new_str[i] = ptr1[i];
     }
     new_str[len - 1] = '\0';
-    *str_arr[arr_i] = new_str;
+    (*str_arr)[arr_i] = new_str;
     return 0;
 }
 
