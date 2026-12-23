@@ -55,7 +55,7 @@ def addTwoNumbers(l1, l2):
         
 # TASK 3
 
-def mergeTwoLists(self, list1, list2):
+def mergeTwoLists(list1, list2):
     """
     :type list1: Optional[ListNode]
     :type list2: Optional[ListNode]
@@ -78,3 +78,160 @@ def mergeTwoLists(self, list1, list2):
     return dummy.next
 
 # TASK 4
+
+def recursionSum(candidates, target, path, curSum, result):
+    if curSum > target:
+        return
+    if curSum == target:
+        result.append(path)
+        return
+    res = []
+    for i in range(len(candidates)):
+        recursionSum(candidates[i:], target, path + [candidates[i]], curSum + candidates[i], result)
+    return 
+
+def combinationSum(candidates, target):
+    """
+    :type candidates: List[int]
+    :type target: int
+    :rtype: List[List[int]]
+    """
+    result = []
+    recursionSum(candidates, target, [], 0, result)
+    return result
+
+# TASK 5
+
+def search(nums, target):
+    """
+    :type nums: List[int]
+    :type target: int
+    :rtype: int
+    """
+    left = 0
+    right = len(nums)
+    while left != right:
+        i = (left + right) // 2
+        if nums[i] < target:
+            left = i + 1
+            print(left, right)
+        else:
+            right = i
+            print(left, right)
+    if left == len(nums):
+        return -1
+    if nums[left] != target:
+        return -1
+    return left
+
+# TASK 6
+
+def isValid(s):
+    """
+    :type s: str
+    :rtype: bool
+    """
+    stack = []
+    for parenthesis in s:
+        if parenthesis == ')':
+            if not stack or stack.pop(-1) != '(':
+                return False
+        elif parenthesis == ']':
+            if not stack or stack.pop(-1) != '[':
+                return False
+        elif parenthesis == '}':
+            if not stack or stack.pop(-1) != '{':
+                return False
+        else:
+            stack.append(parenthesis)
+    if stack:
+        return False
+    return True
+
+# TASK 7
+
+def maxProfit(prices):
+    """
+    :type prices: List[int]
+    :rtype: int
+    """
+    res = 0
+    curMin = float('inf')
+    for price in prices:
+        curMin = min(curMin, price)
+        res = max(res, price - curMin)
+    return res
+
+def maxProfitFaster(prices):  # быстрее, но не так красиво
+    """
+    :type prices: List[int]
+    :rtype: int
+    """
+    res = 0
+    curMin = prices[0]
+    for price in prices:
+        if price < curMin:
+            curMin = price
+        elif price - curMin > res:
+            res = price - curMin
+    return res
+
+# TASK 8
+
+def reverseList(head):
+    cur = head
+    prev = None
+    while cur != None:
+        print(cur.val)
+        next = cur.next
+        cur.next = prev
+        prev = cur
+        cur = next
+    return prev
+
+# TASK 9
+
+def merge(intervals):
+    intervals.sort()
+    result = [intervals[0]]
+    for interval in intervals:
+        if interval[0] <= result[-1][1]:
+            if interval[1] > result[-1][1]:
+                result[-1][1] = interval[1]
+        else:
+            result.append([interval[0], interval[1]])
+    return result
+
+# TASK 10
+
+def dfs(grid, i, j):
+    if i < 0 or j < 0 or i >= len(grid) or j >= len(grid[0]):
+        return
+    if grid[i][j] == "0":
+        return
+    grid[i][j] = "0"
+    dfs(grid, i + 1, j)
+    dfs(grid, i - 1, j)
+    dfs(grid, i, j + 1)
+    dfs(grid, i, j - 1)
+    return
+
+def numIslands(grid):
+    c = 0
+    for i in range(len(grid)):
+        for j in range(len(grid[0])):
+            if grid[i][j] == "1":
+                c += 1
+                dfs(grid, i, j)
+    return c
+
+# TASK 11
+
+def coinChange(coins, amount):
+    dp = [float("inf") for _ in range(amount + 1)]
+    dp[0] = 0
+    for i in range(amount):
+        for coin in coins:
+            if i + coin <= amount and dp[i] + 1 < dp[i + coin]:
+                dp[i + coin] = dp[i] + 1
+    return dp[amount] if dp[amount] != float("inf") else -1
