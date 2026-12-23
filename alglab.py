@@ -55,3 +55,26 @@ def addTwoNumbers(l1, l2):
         
 # TASK 3
 
+def mergeTwoLists(self, list1, list2):
+    """
+    :type list1: Optional[ListNode]
+    :type list2: Optional[ListNode]
+    :rtype: Optional[ListNode]
+    """
+    dummy = ListNode()
+    cur = dummy
+    while list1 or list2:
+        val1 = list1.val if list1 else float("inf")
+        val2 = list2.val if list2 else float("inf")
+        new = ListNode()
+        if val1 < val2:
+            new.val = val1
+            list1 = list1.next if list1 else None
+        else:
+            new.val = val2
+            list2 = list2.next if list2 else None
+        cur.next = new
+        cur = new
+    return dummy.next
+
+# TASK 4
